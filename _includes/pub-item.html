@@ -1,21 +1,21 @@
-<div class="pubitem">
-  <div class="pubtitle">{% if include.number %}<span class="pubnum">[{{ include.number }}]</span> {% endif %}{{ include.pub.title }}</div>
-  <div class="pubauthors">
-    {% assign _authors = include.pub.authors_display %}
-    {% if _authors contains "Siu Lun Chau" %}
-      {% assign _authors = _authors | replace: "Siu Lun Chau", "<ins>Siu Lun Chau</ins>" %}
-    {% endif %}
-    {{ _authors }}
+<article class="entry paper">
+  <div class="stamp">[{{ include.number }}]</div>
+  <div class="record">
+    <h3>{{ include.pub.title | escape }}</h3>
+    <p class="authors">{{ include.pub.authors_display | escape | replace: "Siu Lun Chau", "<strong>Siu Lun Chau</strong>" }}</p>
+    <p class="venue">{% if include.pub.award %}<span class="award">({{ include.pub.award | escape }})</span> {% endif %}{{ include.pub.venue | escape }}, {{ include.pub.year | escape }}</p>
+    <div class="actions">
+      {% if include.pub.pdf %}<a href="{{ include.pub.pdf | escape }}"><svg class="icon" aria-hidden="true"><use href="#pdf"/></svg>PDF</a>{% endif %}
+      {% if include.pub.code %}<a href="{{ include.pub.code | escape }}"><svg class="icon" aria-hidden="true"><use href="#code"/></svg>Code</a>{% endif %}
+      {% if include.pub.video %}<a href="{{ include.pub.video | escape }}"><svg class="icon" aria-hidden="true"><use href="#video"/></svg>Video</a>{% endif %}
+      <details>
+        <summary><svg class="icon" aria-hidden="true"><use href="#cite"/></svg>BibTeX</summary>
+        <div class="citation">
+          <pre tabindex="0">{{ include.pub.raw | escape }}</pre>
+          <button type="button" class="copy" hidden><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span>Copy</span></button>
+          <span class="copy-status" role="status"></span>
+        </div>
+      </details>
+    </div>
   </div>
-  <div class="pubinfo">
-    {% if include.pub.award %}<span class="pubaward">({{ include.pub.award }})</span> {% endif %}{{ include.pub.venue }}, {{ include.pub.year }}
-  </div>
-  <div class="publinks">
-    {% if include.pub.pdf %}<a href="{{ include.pub.pdf }}" class="border">PDF</a> {% endif %}
-    {% if include.pub.code %}<a href="{{ include.pub.code }}" class="border">Code</a> {% endif %}
-    {% if include.pub.video %}<a href="{{ include.pub.video }}" class="border">Video</a> {% endif %}
-    <a href="#" class="border bib-btn" data-key="{{ include.pub.key }}">BibTeX</a>
-  </div>
-</div>
-<!-- hidden store for the raw BibTeX of this entry -->
-<div id="bib-{{ include.pub.key }}" class="bib-raw-store">{{ include.pub.raw | escape }}</div>
+</article>
