@@ -1,62 +1,28 @@
 ---
-layout: page
+layout: archive
 title: Presentations
 permalink: /presentations/
 ---
 
-<style>
-.year-heading {
-    margin-top: 1.5em;
-    margin-bottom: 0.6em;
-    border-bottom: 1px solid #ddd;
-    padding-bottom: 0.2em;
-}
-.talk-item {
-    display: flex;
-    gap: 1.2em;
-    margin-bottom: 0.9em;
-    font-size: 0.9em;
-}
-.talk-date {
-    min-width: 70px;
-    color: royalblue;
-    font-weight: 600;
-    flex-shrink: 0;
-}
-.talk-title {
-    font-weight: 600;
-}
-.talk-venue {
-    color: #555;
-    font-style: italic;
-}
-.talk-location {
-    color: #777;
-    font-size: 0.9em;
-}
-</style>
-
-
 {% assign talks = site.data.talks.items | sort: "sortdate" | reverse %}
-
-{% assign prev_year = "" %}
-{% for talk in talks %}
-  {% assign year = talk.sortdate | slice: 0, 4 %}
-  {% if year != prev_year %}
-    <h3 class="year-heading">{{ year }}</h3>
-    {% assign prev_year = year %}
-  {% endif %}
-  <div class="talk-item">
-    <div class="talk-date">{{ talk.date }}</div>
-    <div class="talk-body">
-      <div class="talk-title">
-        {{ talk.title }}
-        {% if talk.slides %}<a href="{{ talk.slides }}" style="font-weight:normal; font-size:0.85em;">[slides]</a>{% endif %}
-      </div>
-      <div class="talk-venue">
-        {% if talk.venue_url %}<a href="{{ talk.venue_url | escape }}">{{ talk.venue }}</a>{% else %}{{ talk.venue }}{% endif %}
-      </div>
-      <div class="talk-location">{{ talk.location }}</div>
-    </div>
-  </div>
+{% assign years = talks | group_by_exp: "item", "item.sortdate | slice: 0,4" %}
+{% for year in years %}
+  <section class="group">
+    <h2>{{ year.name }}</h2>
+    {% for talk in year.items %}
+      <article class="entry talk">
+        <div class="stamp">{{ talk.date | escape }}</div>
+        <div class="record">
+          <h3>{{ talk.title | escape }}</h3>
+          <p class="venue">
+            {% if talk.venue_url %}<a href="{{ talk.venue_url | escape }}">{{ talk.venue | escape }}<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>{% else %}{{ talk.venue | escape }}{% endif %}
+          </p>
+          <div class="place">
+            <span>{{ talk.location | escape }}</span>
+            {% if talk.slides %}<a href="{{ talk.slides | relative_url | escape }}"><svg class="icon" aria-hidden="true"><use href="#slides"/></svg>Slides</a>{% endif %}
+          </div>
+        </div>
+      </article>
+    {% endfor %}
+  </section>
 {% endfor %}
