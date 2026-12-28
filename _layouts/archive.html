@@ -1,0 +1,22 @@
+---
+layout: profile
+---
+{% assign slug = page.title | downcase %}
+<section class="view archive" id="{{ slug }}" aria-labelledby="{{ slug }}-title">
+  <aside class="index">
+    <h1 id="{{ slug }}-title">{{ page.title | escape }}</h1>
+    <div class="tools" hidden>
+      <label class="query">
+        <svg class="icon" aria-hidden="true"><use href="#search"/></svg>
+        <input type="search" aria-label="Search {{ slug }}" placeholder="Search {{ slug }}" autocomplete="off">
+      </label>
+      <div class="choices" role="group" aria-label="Filter {{ slug }}"></div>
+      <select aria-label="Filter {{ slug }}"></select>
+    </div>
+  </aside>
+  <div class="results">
+    <p class="visually-hidden" role="status"></p>
+    <div class="empty" hidden><p>No matching {{ slug }}.</p><button type="button">Clear filters</button></div>
+    {{ content }}
+  </div>
+</section>
