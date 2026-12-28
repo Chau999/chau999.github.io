@@ -171,10 +171,28 @@ footer {
   .profile { display: grid; grid-template-columns: min(26vw,142px) minmax(0,1fr); align-items: center; gap: 15px 5%; border-bottom: 1px solid var(--line); padding-bottom: 18px; margin-bottom: 25px }
   .role { margin: 0; font-size: 20px }
   .location { font-size: 16px }
-  .links { grid-column: 1 / -1; margin: 0; display: flex; flex-wrap: wrap; gap: 0 22px }
-  .socials,.resources { display: contents }
-  .links svg, .resources a::after { display: none }
-  .links a { width: fit-content; min-height: 38px; color: var(--link) }
+  .links { grid-column: 1 / -1; margin: 3px 0 0; font-size: .9375rem; container-type: inline-size }
+  .socials, .resources { display: flex; flex-wrap: wrap; gap: 8px }
+  .socials { padding: 8px 0 10px }
+  .resources { padding: 0; border: 0 }
+  .links a {
+    flex: 1 0 auto;
+    width: auto;
+    min-width: 44px;
+    max-width: 100%;
+    min-height: 46px;
+    justify-content: center;
+    text-align: center;
+    line-height: 1.35;
+  }
+  .resources a { padding: 6px 8px; border-radius: 7px; background: var(--wash) }
+  .resources a::after { display: none }
+  .resources a:hover { background: #e8eff5; text-decoration: none }
+  /* Reflow both groups when larger text leaves too little room for a single row. */
+  @container (max-width: 18em) {
+    .socials a { flex-basis: calc(50% - 4px) }
+    .resources a { flex-basis: 100% }
+  }
   .greeting { margin: 0 0 17px }
   .greeting h1, .index h1 { font-size: 37px }
   .distribution { width: 138px }
@@ -195,8 +213,8 @@ footer {
   nav { gap: clamp(18px, 7vw, 38px); margin-inline: auto }
   nav a { height: 44px }
   .profile { padding-bottom: 13px; gap: 10px 5% }
-  .links { display: grid; gap: 0 }
-  .links > div { display: flex; gap: 5px; justify-content: space-between; margin: 0; padding: 0; border: 0 }
+  .socials a { flex-direction: column; gap: 6px; min-height: 56px; font-size: .875rem }
+  .resources svg { display: none }
   .role { font-size: 17px }
   .location { margin-top: 7px; font-size: 15px; line-height: 1.43 }
   .bio p, .bio p:first-of-type { text-align: left; hyphens: manual; font-size: 16px; line-height: 1.64 }
@@ -216,10 +234,8 @@ footer {
 @media (max-width: 550px) {
   .view { padding-top: 23px }
   .profile { grid-template-columns: 29% minmax(0,1fr) }
-  .portrait { aspect-ratio: .84 }
   .role { font-size: 16px }
   .location { font-size: 14px }
-  .links a { font-size: 14px }
   .greeting h1, .index h1 { font-size: 33px }
   .distribution { width: 112px }
   .bio p + p { margin-top: 18px }
@@ -227,7 +243,7 @@ footer {
 }
 @media (max-width: 359px) {
   nav { gap: 18px }
-  nav a, .links a { font-size: 13px }
+  nav a { font-size: 13px }
   .profile { grid-template-columns: 26% minmax(0, 1fr); column-gap: 4% }
   .actions { gap: 0 11px }
 }
